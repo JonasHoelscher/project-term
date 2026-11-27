@@ -88,7 +88,6 @@ function M.setup(opts)
 
     map("n", "toggle", "<leader>t", M.toggle, "Toggle terminal")
     map("n", "open_full", "<leader>T", M.open_full, "Open terminal in a full tab")
-    map("t", "toggle", "<C-t>", M.toggle, "Toggle terminal")
     map("t", "exit_insert", "<Esc>", [[<C-\><C-n>]], "Enter terminal-normal mode")
     for direction, key in pairs({ left = "h", down = "j", up = "k", right = "l" }) do
         local default = "<C-" .. key .. ">"
