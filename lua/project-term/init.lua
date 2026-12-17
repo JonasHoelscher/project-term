@@ -19,6 +19,18 @@ local function terminal_window()
     end
 end
 
+local function full_terminal_window()
+    if not term_buf or not vim.api.nvim_buf_is_valid(term_buf) then
+        return
+    end
+    for _, tabpage in ipairs(vim.api.nvim_list_tabpages()) do
+        local wins = vim.api.nvim_tabpage_list_wins(tabpage)
+        if #wins == 1 and vim.api.nvim_win_get_buf(wins[1]) == term_buf then
+            return tabpage, wins[1]
+        end
+    end
+end
+
 local function open_terminal(split, new)
     if term_buf and vim.api.nvim_buf_is_valid(term_buf) then
         vim.cmd(split)
@@ -48,7 +60,11 @@ function M.toggle()
 end
 
 function M.open_full()
-    if #vim.api.nvim_tabpage_list_wins(0) ~= 1 or terminal_window() == nil then
+    local tabpage, win = full_terminal_window()
+    if win then
+        vim.api.nvim_set_current_tabpage(tabpage)
+        vim.api.nvim_set_current_win(win)
+    else
         open_terminal("tab split", "tabnew")
     end
     vim.cmd.startinsert()

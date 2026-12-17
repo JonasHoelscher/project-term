@@ -22,7 +22,7 @@ Restart Neovim and run `:Lazy sync`. Set `vim.g.mapleader` before loading the pl
 | Key | Action |
 | --- | --- |
 | Normal `<leader>t` | Toggle the right-hand split. Press `Esc` first if you are typing in the shell |
-| Normal `<leader>T` | Open the same shell in a full tab. Use `Esc` then `:tabclose` to return |
+| Normal `<leader>T` | Open the same shell in a full tab, or focus its existing full tab. Use `Esc` then `:tabclose` to return |
 | Terminal `Esc` | Enter terminal-normal mode |
 | `Ctrl-h/j/k/l` | Move between windows |
 
